@@ -169,6 +169,33 @@
 		\end{aligned}
 	\end{equation*}
 
+	Their sum must be equal to 0, and so the process path can be writen in short as:
+
+	\begin{equation*}
+		\sum_{i} \left( \frac{\partial{V_{i}}}{\partial{T}} \right)_{P} dT = 
+		\sum_{i} \left( \frac{\partial{V_{i}}}{\partial{P}} \right)_{T} dP
+	\end{equation*}
+
+	Iterative solution is thus nothing more than:
+
+	\begin{equation*}
+		T_{n+1} = T_{n} + \frac{
+		\left( \frac{\partial{V_{i}}}{\partial{P}} \right)_{T_{n}}}{
+		\left( \frac{\partial{V_{i}}}{\partial{T}} \right)_{P_{n}}} (P_{n+1} - P_{n}) = 
+		T_{n} + \text{F}(T_{n}, P_{n}) \Delta{P}_{n}
+	\end{equation*}
+
+	\subsection{Dynamic step size}
+	In the code I used dynamic step size. Taking constant $\Delta{P}_{n}$ results in uneven temperature distribution due to exponential nature of this relation. Because of that, we introduce dynamic step size in pressure, spcifying maximum temperature step $C$:
+
+	\begin{equation*}
+		\begin{aligned}
+			T_{n+1} - T_{n} &\leq C \\
+			\text{F}(T_{n}, P_{n}) (P_{n+1} - P_{n}) &\leq C \\
+			P_{n+1} - P_{n} &\leq \frac{C}{\text{F}(T_{n}, P_{n})}
+		\end{aligned}
+	\end{equation*}
+
 	\section{References}
 
 
